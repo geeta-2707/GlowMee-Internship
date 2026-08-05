@@ -23,7 +23,14 @@ export const Route = createFileRoute("/shop")({
   component: ShopPage,
 });
 
-const filters = ["All", "Bouquets", "Keepsakes", "Gifts"] as const;
+const filters = [
+  "All",
+  "Bouquets",
+  "Keepsakes",
+  "Festive",
+  "Crochet",
+  "Gifts",
+] as const;
 
 function ShopPage() {
   const [active, setActive] = useState<(typeof filters)[number]>("All");
