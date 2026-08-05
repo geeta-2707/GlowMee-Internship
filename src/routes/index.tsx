@@ -3,6 +3,14 @@ import { motion } from "motion/react";
 import { Flower2, Gift, HandHeart, Home } from "lucide-react";
 import { ProductCard } from "@/components/ProductCard";
 import { products } from "@/data/products";
+import { FestiveSection } from "@/components/FestiveSection";
+import { OccasionsSection } from "@/components/OccasionsSection";
+import { GallerySection } from "@/components/GallerySection";
+import { ProcessSection } from "@/components/ProcessSection";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { FaqSection } from "@/components/FaqSection";
+import { CtaSection } from "@/components/CtaSection";
+import { StatsSection } from "@/components/StatsSection";
 import hero from "@/assets/lily-lights-bouquet.asset.json";
 import poster from "@/assets/studio-poster.asset.json";
 
@@ -115,11 +123,15 @@ function Index() {
           </Link>
         </div>
         <div className="mt-10 grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {products.slice(0, 3).map((p) => (
+          {products.slice(0, 6).map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
         </div>
       </section>
+
+      <StatsSection />
+
+      <FestiveSection />
 
       <section className="border-y border-gold/40 bg-secondary/60 py-16">
         <div className="mx-auto grid max-w-6xl gap-8 px-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -174,6 +186,13 @@ function Index() {
           </div>
         </div>
       </section>
+
+      <OccasionsSection />
+      <ProcessSection />
+      <GallerySection />
+      <TestimonialsSection />
+      <FaqSection />
+      <CtaSection />
     </div>
   );
 }

@@ -4,6 +4,10 @@ import sunflower from "@/assets/sunflower-bouquet.asset.json";
 import pinkBlossom from "@/assets/pink-blossom-bouquet.asset.json";
 import tulipMini from "@/assets/tulip-mini-bouquet.asset.json";
 import flowerPens from "@/assets/flower-pens.asset.json";
+import orchidCard from "@/assets/orchid-blossom-card.asset.json";
+import cardTrio from "@/assets/keepsake-card-trio.asset.json";
+import lavenderAlt from "@/assets/lavender-card-alt.asset.json";
+import spiderman from "@/assets/spiderman-crochet.asset.json";
 
 export type Product = {
   id: string;
@@ -11,7 +15,8 @@ export type Product = {
   tagline: string;
   price: number;
   image: string;
-  category: "Bouquets" | "Keepsakes" | "Gifts";
+  category: "Bouquets" | "Keepsakes" | "Gifts" | "Festive" | "Crochet";
+  festive?: string;
 };
 
 export const products: Product[] = [
@@ -62,6 +67,40 @@ export const products: Product[] = [
     price: 299,
     image: flowerPens.url,
     category: "Gifts",
+  },
+  {
+    id: "orchid-card",
+    name: "Orchid & Cherry Blossom Card",
+    tagline: "Pink orchid with cherry blossom sprays on kraft",
+    price: 449,
+    image: orchidCard.url,
+    category: "Keepsakes",
+  },
+  {
+    id: "card-trio",
+    name: "Seasonal Card Trio",
+    tagline: "Lavender, lily and sunflower cards — a set of three",
+    price: 1099,
+    image: cardTrio.url,
+    category: "Festive",
+    festive: "Diwali",
+  },
+  {
+    id: "lavender-bundle",
+    name: "Lavender Field Bundle",
+    tagline: "A generous sprig bundle tied with satin ribbon",
+    price: 549,
+    image: lavenderAlt.url,
+    category: "Festive",
+    festive: "Rakhi",
+  },
+  {
+    id: "spiderman-crochet",
+    name: "Hanging Spider Hero Crochet",
+    tagline: "Hand-crocheted hero on a swinging thread — kids' favourite",
+    price: 699,
+    image: spiderman.url,
+    category: "Crochet",
   },
 ];
 
