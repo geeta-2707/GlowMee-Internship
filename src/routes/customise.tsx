@@ -23,7 +23,7 @@ export const Route = createFileRoute("/customise")({
   component: CustomisePage,
 });
 
-const blooms = [
+const blooms: { id: string; label: string; price: number }[] = [
   { id: "lily", label: "Lilies", price: 160 },
   { id: "sunflower", label: "Sunflowers", price: 140 },
   { id: "tulip", label: "Tulips", price: 120 },
@@ -31,8 +31,8 @@ const blooms = [
   { id: "daisy", label: "Mini daisies", price: 70 },
 ];
 
-const palettes = ["Lilac & Ivory", "Sunlit Yellow", "Blush Pink", "Deep Rose"];
-const wraps = [
+const palettes: string[] = ["Lilac & Ivory", "Sunlit Yellow", "Blush Pink", "Deep Rose"];
+const wraps: { id: string; label: string; price: number }[] = [
   { id: "korean", label: "Korean pastel wrap", price: 150 },
   { id: "news", label: "Vintage newsprint", price: 120 },
   { id: "kraft", label: "Kraft & twine", price: 80 },
@@ -45,9 +45,9 @@ const extras = [
 
 function CustomisePage() {
   const [count, setCount] = useState(6);
-  const [bloom, setBloom] = useState(blooms[0]);
-  const [palette, setPalette] = useState(palettes[0]);
-  const [wrap, setWrap] = useState(wraps[0]);
+  const [bloom, setBloom] = useState(blooms[0]!);
+  const [palette, setPalette] = useState(palettes[0]!);
+  const [wrap, setWrap] = useState(wraps[0]!);
   const [addOns, setAddOns] = useState<string[]>(["note"]);
 
   const extrasTotal = extras
