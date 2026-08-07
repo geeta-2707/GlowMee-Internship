@@ -38,7 +38,7 @@ export function FestiveSection() {
             copy="Limited festive edits, hand-twisted in small batches and dispatched in gift-ready boxes."
           />
           <Link
-            to="/shop"
+            to="/collections"
             className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-xs tracking-[0.18em] text-primary-foreground uppercase transition-opacity hover:opacity-90"
           >
             <Sparkles size={14} /> Shop festive

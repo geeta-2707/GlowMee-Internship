@@ -16,10 +16,10 @@ export function CtaSection() {
         </h2>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <Link
-            to="/customise"
+            to="/collections"
             className="rounded-full bg-[image:var(--gradient-gold)] px-7 py-3 text-xs tracking-[0.18em] text-primary uppercase"
           >
-            Start customising
+            Explore collections
           </Link>
           <a
             href="https://instagram.com/neerus.studio"
