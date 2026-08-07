@@ -31,7 +31,7 @@ export function AnnouncementCarousel() {
     return () => clearInterval(id);
   }, []);
 
-  const s = slides[i];
+  const s = slides[i]!;
   const Icon = s.icon;
 
   return (

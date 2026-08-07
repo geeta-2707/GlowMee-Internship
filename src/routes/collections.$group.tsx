@@ -41,7 +41,7 @@ function GroupPage() {
       <p className="mt-3 max-w-xl text-muted-foreground">{group.blurb}</p>
 
       <div className="mt-10 space-y-14">
-        {group.items.map((c) => {
+        {group.items.map((c: (typeof group.items)[number]) => {
           const items = productsByCategory(c.slug);
           return (
             <section key={c.slug}>
