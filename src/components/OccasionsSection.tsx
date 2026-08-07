@@ -24,7 +24,7 @@ export function OccasionsSection() {
         {occasions.map(({ icon: Icon, label, copy }) => (
           <Link
             key={label}
-            to="/customise"
+            to="/collections"
             className="group flex items-center gap-4 rounded-2xl border border-gold/40 bg-card p-5 transition-shadow hover:shadow-[var(--shadow-card)]"
           >
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-secondary text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">

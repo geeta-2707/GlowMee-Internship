@@ -4,7 +4,7 @@ const steps = [
   { n: "01", t: "You tell us the story", c: "Occasion, colours, the person it's for." },
   { n: "02", t: "We shape every petal", c: "Each bloom is ribbed and twisted by hand." },
   { n: "03", t: "Arrange & wrap", c: "Palette-matched wrap, ribbon and gold accents." },
-  { n: "04", t: "Note & dispatch", c: "A handwritten card, then a tracking ID by WhatsApp." },
+  { n: "04", t: "Note & dispatch", c: "A handwritten card, then dispatch updates on WhatsApp." },
 ];
 
 export function ProcessSection() {

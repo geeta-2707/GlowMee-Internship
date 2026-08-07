@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { formatPrice, type Product } from "@/data/products";
+import { findCategory } from "@/data/categories";
 
 export function ProductCard({ product }: { product: Product }) {
   return (
@@ -18,7 +19,7 @@ export function ProductCard({ product }: { product: Product }) {
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
         />
         <span className="absolute top-3 left-3 rounded-full bg-primary/90 px-3 py-1 text-[10px] tracking-[0.16em] text-primary-foreground uppercase">
-          {product.category}
+          {findCategory(product.category)?.name ?? product.category}
         </span>
       </div>
 

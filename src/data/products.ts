@@ -15,7 +15,8 @@ export type Product = {
   tagline: string;
   price: number;
   image: string;
-  category: "Bouquets" | "Keepsakes" | "Gifts" | "Festive" | "Crochet";
+  /** slug from src/data/categories.ts */
+  category: string;
   festive?: string;
 };
 
@@ -26,7 +27,7 @@ export const products: Product[] = [
     tagline: "Twelve hand-twisted lilies, warm LED string, satin wrap",
     price: 1499,
     image: lilyLights.url,
-    category: "Bouquets",
+    category: "floral-bouquets",
   },
   {
     id: "sunflower-vintage",
@@ -34,7 +35,7 @@ export const products: Product[] = [
     tagline: "Sunlit yellows and rust orange in newsprint wrap",
     price: 1199,
     image: sunflower.url,
-    category: "Bouquets",
+    category: "floral-bouquets",
   },
   {
     id: "pink-blossom",
@@ -42,7 +43,7 @@ export const products: Product[] = [
     tagline: "Blush lily, wild daisies and a pearl trim collar",
     price: 1099,
     image: pinkBlossom.url,
-    category: "Bouquets",
+    category: "floral-bouquets",
   },
   {
     id: "tulip-mini",
@@ -50,40 +51,7 @@ export const products: Product[] = [
     tagline: "A soft pink posy wrapped in blush and gold",
     price: 849,
     image: tulipMini.url,
-    category: "Bouquets",
-  },
-  {
-    id: "lavender-card",
-    name: "Lavender Keepsake Card",
-    tagline: "Purple lavender sprigs on kraft, ribbon-tied",
-    price: 399,
-    image: lavenderCard.url,
-    category: "Keepsakes",
-  },
-  {
-    id: "flower-pens",
-    name: "Blossom Pen Set (Set of 4)",
-    tagline: "Butterfly, daisy, rose and bloom toppers",
-    price: 299,
-    image: flowerPens.url,
-    category: "Gifts",
-  },
-  {
-    id: "orchid-card",
-    name: "Orchid & Cherry Blossom Card",
-    tagline: "Pink orchid with cherry blossom sprays on kraft",
-    price: 449,
-    image: orchidCard.url,
-    category: "Keepsakes",
-  },
-  {
-    id: "card-trio",
-    name: "Seasonal Card Trio",
-    tagline: "Lavender, lily and sunflower cards — a set of three",
-    price: 1099,
-    image: cardTrio.url,
-    category: "Festive",
-    festive: "Diwali",
+    category: "floral-bouquets",
   },
   {
     id: "lavender-bundle",
@@ -91,8 +59,41 @@ export const products: Product[] = [
     tagline: "A generous sprig bundle tied with satin ribbon",
     price: 549,
     image: lavenderAlt.url,
-    category: "Festive",
+    category: "floral-bouquets",
     festive: "Rakhi",
+  },
+  {
+    id: "lavender-card",
+    name: "Lavender Kraft Magnet",
+    tagline: "Purple lavender sprigs on kraft, ribbon-tied",
+    price: 399,
+    image: lavenderCard.url,
+    category: "fridge-magnets",
+  },
+  {
+    id: "orchid-card",
+    name: "Orchid & Cherry Blossom Magnet",
+    tagline: "Pink orchid with cherry blossom sprays on kraft",
+    price: 449,
+    image: orchidCard.url,
+    category: "fridge-magnets",
+  },
+  {
+    id: "card-trio",
+    name: "Kraft Magnet Trio",
+    tagline: "Lavender, lily and sunflower magnets — a set of three",
+    price: 1099,
+    image: cardTrio.url,
+    category: "fridge-magnets",
+    festive: "Diwali",
+  },
+  {
+    id: "flower-pens",
+    name: "Blossom Pen Set (Set of 4)",
+    tagline: "Butterfly, daisy, rose and bloom toppers",
+    price: 299,
+    image: flowerPens.url,
+    category: "pen-pencil-charms",
   },
   {
     id: "spiderman-crochet",
@@ -100,9 +101,12 @@ export const products: Product[] = [
     tagline: "Hand-crocheted hero on a swinging thread — kids' favourite",
     price: 699,
     image: spiderman.url,
-    category: "Crochet",
+    category: "spiderman-doll",
   },
 ];
+
+export const productsByCategory = (slug: string) =>
+  products.filter((p) => p.category === slug);
 
 export const formatPrice = (paise: number) =>
   `₹${paise.toLocaleString("en-IN")}`;

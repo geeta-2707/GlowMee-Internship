@@ -1,36 +1,38 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { Flower2, Gift, HandHeart, Home } from "lucide-react";
+import { Flower2, Gift, HandHeart, Home, Instagram } from "lucide-react";
 import { ProductCard } from "@/components/ProductCard";
 import { products } from "@/data/products";
+import { AnnouncementCarousel } from "@/components/AnnouncementCarousel";
+import { CollectionsSection } from "@/components/CollectionsSection";
 import { FestiveSection } from "@/components/FestiveSection";
 import { OccasionsSection } from "@/components/OccasionsSection";
 import { GallerySection } from "@/components/GallerySection";
 import { ProcessSection } from "@/components/ProcessSection";
-import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { FaqSection } from "@/components/FaqSection";
 import { CtaSection } from "@/components/CtaSection";
 import { StatsSection } from "@/components/StatsSection";
+import { InstagramNote } from "@/components/InstagramNote";
 import hero from "@/assets/lily-lights-bouquet.asset.json";
 import poster from "@/assets/studio-poster.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Neeru's Studio — Handmade Flowers That Last Forever" },
+      { title: "Neeru's Studio — Handmade Gifts & Flowers That Last Forever" },
       {
         name: "description",
         content:
-          "Handcrafted pipe-cleaner bouquets, keepsakes and gifts. Shop everlasting flowers, customise your own bouquet and track your order.",
+          "Handcrafted bouquets, crochet dolls, dream catchers, rakhis, magnets, lamps and pooja pieces. Fully customised for every occasion. Orders via Instagram.",
       },
       {
         property: "og:title",
-        content: "Neeru's Studio — Handmade Flowers That Last Forever",
+        content: "Neeru's Studio — Handmade Gifts & Flowers That Last Forever",
       },
       {
         property: "og:description",
         content:
-          "Small pieces, made with love, created to last forever. Shop, customise and track handmade bouquets.",
+          "Handmade with love, crafted just for you. Bouquets, dolls, decor and accessories for every occasion.",
       },
     ],
   }),
@@ -47,15 +49,17 @@ const values = [
 function Index() {
   return (
     <div>
-      <section className="relative overflow-hidden bg-[image:var(--gradient-cream)]">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 lg:grid-cols-2 lg:py-28">
+      <AnnouncementCarousel />
+
+      <section className="relative overflow-hidden">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:py-24">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
           >
             <p className="text-xs tracking-[0.24em] text-gold uppercase">
-              Handmade with love · Crafted to last forever
+              Handmade with love · Crafted just for you
             </p>
             <h1 className="mt-5 font-display text-5xl leading-[1.05] text-primary md:text-6xl">
               Small pieces,
@@ -65,22 +69,25 @@ function Index() {
               created to last forever.
             </h1>
             <p className="mt-6 max-w-md text-muted-foreground">
-              Pipe-cleaner blooms twisted stem by stem in our home studio —
-              bouquets, keepsake cards and little gifts that never wilt.
+              Bouquets, crochet dolls, dream catchers, accessories and pooja
+              pieces — all handmade to order in Bangalore, fully customised to
+              your theme and occasion.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link
-                to="/shop"
+                to="/collections"
                 className="rounded-full bg-primary px-7 py-3 text-xs tracking-[0.18em] text-primary-foreground uppercase transition-opacity hover:opacity-90"
               >
-                Shop bouquets
+                Explore collections
               </Link>
-              <Link
-                to="/customise"
-                className="rounded-full border border-primary px-7 py-3 text-xs tracking-[0.18em] text-primary uppercase transition-colors hover:bg-primary hover:text-primary-foreground"
+              <a
+                href="https://instagram.com/neerus.studio"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-primary px-7 py-3 text-xs tracking-[0.18em] text-primary uppercase transition-colors hover:bg-primary hover:text-primary-foreground"
               >
-                Customise yours
-              </Link>
+                <Instagram size={14} /> Order on Instagram
+              </a>
             </div>
           </motion.div>
 
@@ -105,6 +112,8 @@ function Index() {
         </div>
       </section>
 
+      <CollectionsSection />
+
       <section className="mx-auto max-w-6xl px-5 py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -116,7 +125,7 @@ function Index() {
             </h2>
           </div>
           <Link
-            to="/shop"
+            to="/collections"
             className="text-xs tracking-[0.18em] text-primary uppercase underline decoration-gold decoration-1 underline-offset-8"
           >
             View all
@@ -130,7 +139,6 @@ function Index() {
       </section>
 
       <StatsSection />
-
       <FestiveSection />
 
       <section className="border-y border-gold/40 bg-secondary/60 py-16">
@@ -166,22 +174,22 @@ function Index() {
             It starts with imagination and a lot of heart
           </h2>
           <p className="mt-5 text-muted-foreground">
-            Every bouquet begins as a bundle of plain pipe cleaners. Each petal
-            is shaped, ribbed and set by hand, then arranged, wrapped and tied
-            with ribbon before it reaches your door.
+            Every piece begins as plain thread, wire or pipe cleaners. Each petal
+            is shaped and set by hand, then arranged, wrapped and tied with
+            ribbon before it reaches you.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              to="/customise"
+              to="/about"
               className="rounded-full bg-primary px-7 py-3 text-xs tracking-[0.18em] text-primary-foreground uppercase"
             >
-              Start customising
+              About the studio
             </Link>
             <Link
-              to="/tracking"
+              to="/contact"
               className="rounded-full border border-primary px-7 py-3 text-xs tracking-[0.18em] text-primary uppercase transition-colors hover:bg-primary hover:text-primary-foreground"
             >
-              Track an order
+              Get in touch
             </Link>
           </div>
         </div>
@@ -190,8 +198,10 @@ function Index() {
       <OccasionsSection />
       <ProcessSection />
       <GallerySection />
-      <TestimonialsSection />
       <FaqSection />
+      <div className="mx-auto max-w-6xl px-5">
+        <InstagramNote />
+      </div>
       <CtaSection />
     </div>
   );

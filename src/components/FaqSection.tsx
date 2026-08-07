@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     q: "Do you ship across India?",
-    a: "We do. Every parcel is boxed with padding, and you get a tracking ID to follow on the Track Order page.",
+    a: "We do. Every parcel is boxed with padding, and we share dispatch updates with you on Instagram or WhatsApp.",
   },
   {
     q: "Do you take bulk or wedding orders?",
